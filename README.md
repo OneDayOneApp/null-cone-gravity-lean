@@ -1,5 +1,7 @@
 # Null-Cone Gravity in Lean 4
 
+[English](README.md) · [简体中文](README.zh-CN.md)
+
 Lean 4 + Mathlib formalization of the **conditional algebraic skeleton** of
 
 > Venkatesa Chandrasekaran, *An algebraic quantization of gravity from the null cone*,
