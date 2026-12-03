@@ -29,7 +29,7 @@
 
 ## 条件有限维性
 
-`CausalDiamond.lean` 从一致的逐标签权重界和正的权重容差选取循环长度，使所有有限循环截断的带外权重落在容差内。在截断振幅符号界和粘合连续性成立时，投影强收敛导致与正的未切割振幅矛盾，从而推出扇区有限维。`BoostEstimate.lean` 已从有限截断二阶矩界与显式误差预算推出所需的标量 boost 界。`CausalDiamondBoost.lean` 将标量预算与绝对可求和的矩阵元粘合条件接到有限维定理。`AreaSpectralProjection.lean` 进一步把一般谱计数引理应用到面积算子在有限维带子空间上的限制（`finite_area_spectrum_on_band`），但尚未证明该带子空间是 `area` 的谱子空间；`ClockProjection.lean` 在有限维扇区上构造允许读数的谱投影并给出扇区非零判据。`TraceDimension.lean` 把 Mogni 对 §5.2 的核心观察形式化：在一致正下界下，闭合迹有限当且仅当接受空间有限维，因此闭合迹的有限性不能独立证明有限维性。仍需从引力模型推导算子估计、误差预算和振幅表示，并把面积带扇区认同为论文中的因果钻石扇区。
+`CausalDiamond.lean` 从一致的逐标签权重界和正的权重容差选取循环长度，使所有有限循环截断的带外权重落在容差内。在截断振幅符号界和粘合连续性成立时，投影强收敛导致与正的未切割振幅矛盾，从而推出扇区有限维。`BoostEstimate.lean` 已从有限截断二阶矩界与显式误差预算推出所需的标量 boost 界。`CausalDiamondBoost.lean` 将标量预算与绝对可求和的矩阵元粘合条件接到有限维定理。`AreaSpectralProjection.lean` 进一步把一般谱计数引理应用到面积算子在有限维带子空间上的限制（`finite_area_spectrum_on_band`），但尚未证明该带子空间是 `area` 的谱子空间；`ClockProjection.lean` 在有限维扇区上构造允许读数的谱投影并给出扇区非零判据。`TraceDimension.lean` 把 Mogni 对 §5.2 的核心观察形式化：在一致正下界下，闭合迹有限当且仅当接受空间有限维，因此闭合迹的有限性不能独立证明有限维性；`FiniteIndexBridge.lean` 进一步把 `Finite ι` 与 `FiniteDimensional ℂ E` 等同，`TraceAPI.lean` 补齐迹的非负性/可加性等基本性质，`CommutatorUncertainty.lean` 给出自伴算子对易子的不确定性界，`AreaBandComposition.lean` 把有限面积划分与带基数鸽巢组合。仍需从引力模型推导算子估计、误差预算和振幅表示，并把面积带扇区认同为论文中的因果钻石扇区。
 
 ## 粘合振幅的充分条件
 

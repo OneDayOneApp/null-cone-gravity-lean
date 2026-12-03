@@ -16,8 +16,8 @@ finite-dimensionality argument still needs independent analytic input.
 | --- | --- |
 | Lean toolchain | `leanprover/lean4:v4.33.1` |
 | Mathlib | `v4.33.1` |
-| Registered modules | 16 |
-| `lake build` | `2709 jobs`, exit code 0 |
+| Registered modules | 20 |
+| `lake build` | `2717 jobs`, exit code 0 |
 | `sorry` / `admit` | 0 |
 | Custom axioms | 0 |
 | Axiom footprint of audited theorems | `propext`, `Classical.choice`, `Quot.sound` |
@@ -39,6 +39,22 @@ finite-dimensionality argument still needs independent analytic input.
   the allowed-reading sector, its orthogonal spectral projection, nonvanishing of
   the sector when an allowed eigenvalue exists, and invariance of the sector.
 
+- **Index finiteness vs. finite dimensionality** (`FiniteIndexBridge.lean`)
+  For a Hilbert basis `b : HilbertBasis ι ℂ E`, `Finite ι ↔ FiniteDimensional ℂ E`.
+  This lets the `Finite ι` conclusions of `TraceDimension.lean` be read as finite
+  dimensionality of the accepted Hilbert space.
+
+- **Trace API** (`TraceAPI.lean`)
+  Nonnegativity for positive quadratic forms, normalisation at the identity,
+  additivity, real homogeneity, and vanishing at zero for `basisTrace`. The
+  algebraic laws are finite-dimensional; nonnegativity and the zero law hold for
+  arbitrary index types.
+
+- **Commutator uncertainty** (`CommutatorUncertainty.lean`)
+  For self-adjoint `A`, `B`: `‖⟪ψ, [A,B] ψ⟫‖ ≤ ‖Aψ‖² + ‖Bψ‖²`, together with the
+  sharper `2‖Aψ‖‖Bψ‖` bound. This is the operator-algebraic core of the linearised
+  clock no-go, not the full no-go itself.
+
 - **Trace versus dimension** (`TraceDimension.lean`)
   Along a Hilbert basis, a positive uniform lower bound plus a finite trace forces
   finite dimension; conversely finite dimension gives a finite trace. This is the
@@ -54,10 +70,11 @@ finite-dimensionality argument still needs independent analytic input.
   hypotheses; summed-matrix-coefficient convergence; scalar boost budgets.
 
 - **Finite area partitions and band bases** (`AreaPartition.lean`,
-  `AreaBandBasis.lean`)
-  Finite partitions of a bounded area range with deviation bounds, and the
-  synthesis of band-labelled Hilbert bases from orthogonal band subspaces with
-  dense total span.
+  `AreaBandBasis.lean`, `AreaBandComposition.lean`)
+  Finite partitions of a bounded area range with deviation bounds, the synthesis
+  of band-labelled Hilbert bases from orthogonal band subspaces with dense total
+  span, and the composition of the partition theorem with the cardinality
+  pigeonhole for a band carrying the full index cardinality.
 
 - **Finite cycles, weights, and cut projections** (`AreaCycles.lean`,
   `CycleWeights.lean`, `CutProjections.lean`, `NullConeGravity.lean`)
@@ -78,11 +95,11 @@ finite-dimensionality argument still needs independent analytic input.
 
 - The construction of the spectral measure from a self-adjoint area operator, and
   the resolution identity `proj s = 1_s(area)`.
-- Basis-independence of `basisTrace`, positivity/linearity/cyclicity, and a general
-  trace-class API. `basisTrace` is the real part of the basis diagonal sum (`Re Tr`),
-  Lean's real `tsum` is `0` on non-summable families, so it is not an extended-valued
-  trace. The formal theorem concludes `Finite ι` for a Hilbert-basis index, not
-  `FiniteDimensional`.
+- Basis-independence of `basisTrace`, cyclicity, and a general trace-class API.
+  `basisTrace` is the real part of the basis diagonal sum (`Re Tr`), and Lean's real
+  `tsum` is `0` on non-summable families, so it is not an extended-valued trace.
+  `FiniteIndexBridge.lean` now identifies `Finite ι` with `FiniteDimensional ℂ E`,
+  but `TraceDimension.lean` itself still states the basis-index form.
 - The Lorentzian path integral, its measure, and the continuum limit.
 - Self-adjointness and dense domain of the gravitational clock with all modes.
 - Independent convergence of glued cut sums to the uncut amplitude.
@@ -120,7 +137,7 @@ lake exe cache get
 lake build
 ```
 
-The build output ends with `Build completed successfully (2709 jobs).`
+The build output ends with `Build completed successfully (2717 jobs).`
 
 Individual audits:
 

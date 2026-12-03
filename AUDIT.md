@@ -15,10 +15,10 @@ this repository. This note records their verdicts and the changes made in respon
 
 ## Verified
 
-- `lake build`: `Build completed successfully (2709 jobs)`, exit code 0.
-- 16 Lean modules registered in `lakefile.toml`; all are in `defaultTargets`.
+- `lake build`: `Build completed successfully (2717 jobs)`, exit code 0.
+- 20 Lean modules registered in `lakefile.toml`; all are in `defaultTargets`.
 - No `sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `@[extern]`.
-- All 43 `#print axioms` audited theorems depend only on
+- All 56 `#print axioms` audited theorems depend only on
   `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`.
 - All 38 distinct theorem/definition names cited in README/CHECKLIST/ROADMAP exist.
 - Working tree clean; local `main` HEAD equals `origin/main` at the time of the audit.
@@ -82,6 +82,24 @@ limitations are definitional, not logical: `basisTrace` is `Re Tr` along a fixed
 basis, Lean's real `tsum` is `0` on non-summable families, and no trace-class,
 positivity, linearity, cyclicity, basis-independence, or `C_b` connection is
 formalized.
+
+## Follow-up formalization round (commit pending)
+
+Four additional agents each produced and compiled an isolated module; all four are
+now integrated:
+
+- `FiniteIndexBridge.lean`: `Finite ι ↔ FiniteDimensional ℂ E` for a Hilbert basis.
+- `TraceAPI.lean`: nonnegativity, identity, additivity, real
+  homogeneity, and zero law for `basisTrace`.
+- `CommutatorUncertainty.lean`: `‖⟪ψ, [A,B]ψ⟫‖ ≤ ‖Aψ‖² + ‖Bψ‖²` for self-adjoint
+  `A`, `B`.
+- `AreaBandComposition.lean`: composes `exists_finite_area_partition` with
+  `exists_area_band_cardinal_eq`.
+
+All four compile with only the three standard axioms. These close the
+`Finite ι`/`FiniteDimensional` bridge and add the operator-uncertainty and trace
+API pieces, but they do **not** formalize Mogni's full linearised clock no-go,
+basis independence of the trace, trace-class theory, or the paper's `C_b`.
 
 ## Remaining known gaps
 

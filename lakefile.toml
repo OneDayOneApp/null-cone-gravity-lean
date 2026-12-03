@@ -1,5 +1,5 @@
 name = "null_cone_gravity"
-defaultTargets = ["NullConeGravity", "AreaPartition", "AreaBandBasis", "AreaCycles", "CycleWeights", "CutProjections", "Focusing", "AreaSpectrum", "BoostEstimate", "BoostOperator", "GluingContinuity", "CausalDiamond", "CausalDiamondBoost", "AreaSpectralProjection", "ClockProjection", "TraceDimension"]
+defaultTargets = ["NullConeGravity", "AreaPartition", "AreaBandBasis", "AreaCycles", "CycleWeights", "CutProjections", "Focusing", "AreaSpectrum", "BoostEstimate", "BoostOperator", "GluingContinuity", "CausalDiamond", "CausalDiamondBoost", "AreaSpectralProjection", "ClockProjection", "TraceDimension", "FiniteIndexBridge", "CommutatorUncertainty", "TraceAPI", "AreaBandComposition"]
 
 [[require]]
 name = "mathlib"
@@ -53,3 +53,15 @@ name = "ClockProjection"
 
 [[lean_lib]]
 name = "TraceDimension"
+
+[[lean_lib]]
+name = "FiniteIndexBridge"
+
+[[lean_lib]]
+name = "CommutatorUncertainty"
+
+[[lean_lib]]
+name = "TraceAPI"
+
+[[lean_lib]]
+name = "AreaBandComposition"
