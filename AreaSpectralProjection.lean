@@ -5,7 +5,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
 
 /-!
-# Area band projections from a spectral measure
+# Area band projections from abstract spectral data
 
 This file treats an abstract finitely additive projection-valued measure (PVM)
 together with a self-adjoint area operator commuting with it, and derives the
@@ -41,11 +41,12 @@ structure AreaSpectralMeasure (E : Type u) [NormedAddCommGroup E] [InnerProductS
   proj_inter : ∀ s t : Set ℝ, proj (s ∩ t) = proj s * proj t
   proj_compl : ∀ s : Set ℝ, proj s + proj sᶜ = 1
   proj_isSelfAdjoint : ∀ s : Set ℝ, IsSelfAdjoint (proj s)
-  /-- The physical area operator whose spectral measure this is. -/
+  /-- The self-adjoint area operator commuting with the abstract PVM.  The
+  structure does not assert that the PVM is the spectral measure of `area`. -/
   area : E →L[ℂ] E
-  /-- The area operator is self-adjoint, as required for a spectral measure. -/
+  /-- The area operator is self-adjoint; no spectral resolution is assumed. -/
   area_isSelfAdjoint : IsSelfAdjoint area
-  /-- Spectral projections commute with the operator they decompose. -/
+  /-- The abstract projections commute with the area operator. -/
   area_commute : ∀ s : Set ℝ, area * proj s = proj s * area
 
 namespace AreaSpectralMeasure
@@ -186,6 +187,7 @@ end AreaSpectralMeasure
 
 end NullConeGravity
 
+#print axioms NullConeGravity.AreaSpectralMeasure.proj_idem
 #print axioms NullConeGravity.AreaSpectralMeasure.sum_proj_eq_one
 #print axioms NullConeGravity.AreaSpectralMeasure.inner_eq_zero_of_disjoint_bands
 #print axioms NullConeGravity.AreaSpectralMeasure.iSup_bandSubspace_topologicalClosure_eq_top

@@ -26,24 +26,27 @@ finite-dimensionality argument still needs independent analytic input.
 
 - **Area-band spectral projections** (`AreaSpectralProjection.lean`)
   An abstract finitely additive projection-valued measure commuting with a
-  self-adjoint area operator; self-adjoint band projections, idempotence,
-  orthogonality of disjoint bands, finite-partition completeness, and invariance
-  of the area operator on each band subspace. The resolution identity
+  self-adjoint area operator; band projections that are self-adjoint by structure
+  hypothesis, idempotence (`proj_idem`), orthogonality of disjoint bands,
+  finite-partition completeness, and invariance of the area operator on each band
+  subspace. The resolution identity
   `area = ∫ λ dP(λ)` is **not** assumed, so these are conditional spectral
   statements, not a construction of the area operator's spectral measure.
 
 - **Finite-dimensional clock readings** (`ClockProjection.lean`)
-  For a finite-dimensional self-adjoint clock, the orthonormal eigenbasis, the
-  allowed-reading sector, its orthogonal spectral projection, nonvanishing of the
-  sector when an allowed eigenvalue exists, and invariance of the sector.
+  A finite-dimensional model (not the unbounded clock of §5.2): for a symmetric
+  clock on a finite-dimensional complex Hilbert space, the orthonormal eigenbasis,
+  the allowed-reading sector, its orthogonal spectral projection, nonvanishing of
+  the sector when an allowed eigenvalue exists, and invariance of the sector.
 
 - **Trace versus dimension** (`TraceDimension.lean`)
   Along a Hilbert basis, a positive uniform lower bound plus a finite trace forces
   finite dimension; conversely finite dimension gives a finite trace. This is the
   Hilbert-basis form of Proposition 5.1 in Mogni's comment. Because finiteness of
   the basis trace is *equivalent* to finite dimensionality under the lower bound,
-  it cannot serve as an independent premise: the gluing argument still needs an
-  independent proof that the closed preparation has finite trace/norm.
+  it cannot serve as an independent hypothesis from which finite dimension is
+  derived; the paper's gluing argument needs a separate convergence argument for
+  the closed amplitude, not just this equivalence.
 
 - **Conditional finite-dimensionality and gluing** (`CausalDiamond.lean`,
   `CausalDiamondBoost.lean`, `GluingContinuity.lean`, `BoostEstimate.lean`)
@@ -66,15 +69,20 @@ finite-dimensionality argument still needs independent analytic input.
   focusing comparison, and the phase-expectation estimate underlying the boost bound.
 
 - **Finite area spectrum** (`AreaSpectrum.lean`)
-  For a finite-dimensional sector, the area spectrum and each eigenspace have
-  dimension at most the sector dimension.
+  For a finite-dimensional sector, the spectrum and each eigenspace have dimension
+  at most the sector dimension. This is a generic charpoly counting lemma; applying
+  it to the physical area operator still requires the spectral-subspace
+  identification that is not formalized here.
 
 ## What is not formalized
 
 - The construction of the spectral measure from a self-adjoint area operator, and
   the resolution identity `proj s = 1_s(area)`.
-- Basis-independence of `basisTrace` and a general trace-class API; the formal
-  theorem concludes `Finite ι` for a Hilbert-basis index, not `FiniteDimensional`.
+- Basis-independence of `basisTrace`, positivity/linearity/cyclicity, and a general
+  trace-class API. `basisTrace` is the real part of the basis diagonal sum (`Re Tr`),
+  Lean's real `tsum` is `0` on non-summable families, so it is not an extended-valued
+  trace. The formal theorem concludes `Finite ι` for a Hilbert-basis index, not
+  `FiniteDimensional`.
 - The Lorentzian path integral, its measure, and the continuum limit.
 - Self-adjointness and dense domain of the gravitational clock with all modes.
 - Independent convergence of glued cut sums to the uncut amplitude.
@@ -94,8 +102,8 @@ In particular, `TraceDimension.lean` formalizes the equivalence
 under a uniform positive lower bound \(c\,\mathbf 1\le W\). The forward direction
 is the substantive one: a finite basis trace does force finite dimension. The
 point for the paper's §5.2 is that this finiteness is *equivalent* to the desired
-conclusion, so it cannot be used as an independent hypothesis; one still needs an
-independent proof that the closed preparation has finite trace/norm.
+conclusion, so it cannot be used as an independent hypothesis; one still needs a
+separate convergence argument for the closed amplitude.
 See
 
 - C. J. Mogni, *Comment on "An algebraic quantization of gravity from the null cone"*,

@@ -8,7 +8,7 @@
 
 - [x] 对有界面积标签构造任意正带宽的有限划分，并验证带内及全局偏差界（`exists_finite_area_partition`）。
 - [x] 将正交带子空间的局部 Hilbert 基合成为带标记的全空间 Hilbert 基，假设这些子空间的上确界稠密（`exists_hilbertBasis_of_orthogonal_bands`）。
-- [x] 给定抽象有限可加 PVM 及与其交换的自伴面积算子，构造带投影并验证自伴性、幂等性、互不相交带的正交性以及有限谱划分的完备性（`sum_proj_eq_one`、`inner_eq_zero_of_disjoint_bands`、`iSup_bandSubspace_topologicalClosure_eq_top`、`area_mem_bandSubspace`）。
+- [x] 给定抽象有限可加 PVM 及与其交换的自伴面积算子；在自伴性作为结构假设的前提下，验证带投影的幂等性（`proj_idem`）、互不相交带的正交性（`inner_eq_zero_of_disjoint_bands`）以及有限谱划分的完备性（`sum_proj_eq_one`、`iSup_bandSubspace_topologicalClosure_eq_top`）；并验证面积算子保持每个带子空间（`area_mem_bandSubspace`）。
 - [ ] 从物理面积算子构造该 PVM，并验证分辨恒等式 `proj s = 1_s(area)`；当前 `AreaSpectralMeasure` 只假设抽象 PVM 与 `area` 交换。
 - [x] 证明有限块覆盖全部基底标签时，任意有限标签集最终被截断包含（`eventually_subset_of_finite_blocks`）。
 - [x] 给定无限基底标签集到有限面积带的划分，证明有一带的基数与整个标签集相同（`exists_area_band_cardinal_eq`）。
@@ -46,7 +46,7 @@
 
 - [x] 证明截断振幅最终非正且极限严格为正时产生矛盾（`gluing_sign_contradiction`）。
 - [x] 在无限维情形可推出所需截断振幅条件的假设下，证明有限维性（`finiteDimensional_of_cut_gluing`）。
-- [x] 在有限维扇区上用自伴时钟算子的正交本征基构造允许读数的谱投影，并证明有允许本征值时对应扇区与投影均非零（`clockProjection_isSelfAdjoint`、`clockProjection_mul_self`、`clockSector_ne_bot`、`clockProjection_ne_zero`）。
+- [x] 在有限维扇区上用对称时钟算子的正交本征基构造允许读数的谱投影；投影的自伴性由正交投影保证（`clockProjection_isSelfAdjoint`、`clockProjection_mul_self`），并证明有允许本征值时对应扇区与投影均非零（`clockSector_ne_bot`、`clockProjection_ne_zero`）。
 - [x] 形式化 (D.25) 的二阶矩界，并在给定 (5.37) 与 (D.36) 的误差预算下推出 (5.42b) 两侧的标量界（`abs_cut_boost_le_half_of_band`、`half_lt_uncut_boost`）。
 - [ ] 从引力算子和引力子关联函数推出 (5.37) 与附录 D.2 所需的剪切估计、余项和尺度预算。
 - [x] 将带外权重界和截断投影强收敛接到条件有限维定理（`finiteDimensional_of_cycle_gluing`）。

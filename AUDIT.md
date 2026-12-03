@@ -18,9 +18,9 @@ this repository. This note records their verdicts and the changes made in respon
 - `lake build`: `Build completed successfully (2709 jobs)`, exit code 0.
 - 16 Lean modules registered in `lakefile.toml`; all are in `defaultTargets`.
 - No `sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `@[extern]`.
-- All 42 `#print axioms` audited theorems depend only on
+- All 43 `#print axioms` audited theorems depend only on
   `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`.
-- All 36 theorem/definition names cited in README/CHECKLIST/ROADMAP exist.
+- All 38 distinct theorem/definition names cited in README/CHECKLIST/ROADMAP exist.
 - Working tree clean; local `main` HEAD equals `origin/main` at the time of the audit.
 
 ## Issues found and corrected
@@ -58,6 +58,30 @@ this repository. This note records their verdicts and the changes made in respon
 9. **Zenodo citation.** Updated to the version record `24572346`.
 10. **Fresh-clone build.** README now mentions `lake exe cache get` before
     `lake build`.
+
+## Second-round post-fix audit (commit 296c10c)
+
+A focused three-agent re-audit confirmed the build and the ten fixes, and found
+three residual documentation issues, now corrected:
+
+1. The `area` field docstring still called the abstract PVM "the spectral measure
+   of the area operator". It now says only that `area` commutes with the PVM, and
+   that no spectral resolution is assumed.
+2. The file heading and the `area_commute` docstring still used "spectral measure"
+   / "operator they decompose" language. Both now refer to abstract spectral data.
+3. `TraceDimension.lean` docstrings still framed finite trace as an independent
+   input; they now state that finite trace is *equivalent* to finite dimension and
+   therefore not independent. The same clarification was applied to README.
+
+The proof reviewer independently rechecked every theorem in `TraceDimension.lean`
+and found no proof error. It confirmed: the lower bound is applied correctly at
+basis vectors; `Set.Infinite.exists_subset_card_eq` works for arbitrary (including
+uncountable) Hilbert bases; `Summable.sum_le_tsum` is used with the right
+nonnegativity hypothesis; the equivalence and no-go corollary are sound. Residual
+limitations are definitional, not logical: `basisTrace` is `Re Tr` along a fixed
+basis, Lean's real `tsum` is `0` on non-summable families, and no trace-class,
+positivity, linearity, cyclicity, basis-independence, or `C_b` connection is
+formalized.
 
 ## Remaining known gaps
 

@@ -11,12 +11,14 @@ This file formalizes the operator-algebraic core of the finite-dimensionality
 argument used in §5.2 of Chandrasekaran's null-cone quantization, and isolates
 the step emphasized by Mogni's comment: once the closed preparation is bounded
 below by a positive multiple of the identity, a finite trace forces the Hilbert
-space to be finite dimensional.  Consequently a finite closed norm cannot by
-itself prove finite dimensionality; that input must come from elsewhere.
+space to be finite dimensional.  Because finite dimension also gives a finite
+trace, the finiteness of the trace is *equivalent* to the conclusion; it cannot
+therefore serve as an independent hypothesis in a proof of finite
+dimensionality.
 
 The trace is taken along a Hilbert basis of a complex Hilbert space.  For a
 positive operator the value is independent of the basis, but only the
-basis-relative version is needed below.
+basis-relative version is needed below; basis independence is not formalized.
 -/
 
 set_option linter.style.haveILetI false
@@ -29,7 +31,10 @@ universe u v
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- The trace of an operator along a Hilbert basis, as a real number. -/
+/-- The real part of the basis diagonal sum.  For a positive operator this is
+the usual trace when the diagonal is summable.  Lean's real `tsum` is `0` on a
+non-summable family, so this is not an extended-valued trace; basis independence
+and a general trace-class API are not formalized here. -/
 noncomputable def basisTrace {ι : Type v} (b : HilbertBasis ι ℂ E)
     (W : E →L[ℂ] E) : ℝ :=
   ∑' i, (⟪b i, W (b i)⟫_ℂ).re
@@ -79,8 +84,8 @@ theorem basisTrace_le_card {ι : Type v} [Fintype ι] (b : HilbertBasis ι ℂ E
 omit [CompleteSpace E] in
 /-- **Finite trace forces finite dimension** under a uniform positive lower
 bound.  This is the Hilbert-basis form of Proposition 5.1 of Mogni's comment:
-the closed preparation cannot establish finite dimensionality unless its trace
-is independently known to be finite. -/
+the equivalence in `finite_iff_basisTrace_summable` shows that a finite trace
+already implies the conclusion, so it is not an independent input. -/
 theorem finite_of_basisTrace_summable {ι : Type v} (b : HilbertBasis ι ℂ E)
     (W : E →L[ℂ] E) {c : ℝ} (hc : 0 < c)
     (hW : ∀ x : E, c * ‖x‖ ^ 2 ≤ (⟪x, W x⟫_ℂ).re)
@@ -132,8 +137,8 @@ theorem summable_basisTrace_of_finite {ι : Type v} [Finite ι]
 omit [CompleteSpace E] in
 /-- **Proposition 5.1 of Mogni's comment, equivalence form**: under the uniform
 lower bound `c • 1 ≤ W`, the closed trace is finite iff the accepted Hilbert
-space is finite dimensional.  Hence the finite closed norm used in §5.2 cannot
-by itself prove finite dimensionality. -/
+space is finite dimensional.  Hence finiteness of the trace is equivalent to
+finite dimensionality and cannot be used as an independent hypothesis. -/
 theorem finite_iff_basisTrace_summable {ι : Type v} (b : HilbertBasis ι ℂ E)
     (W : E →L[ℂ] E) {c : ℝ} (hc : 0 < c)
     (hlower : ∀ x : E, c * ‖x‖ ^ 2 ≤ (⟪x, W x⟫_ℂ).re) :
