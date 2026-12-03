@@ -14,7 +14,12 @@ an area band carrying the full cardinality of the index type.
 
 This connects `exists_finite_area_partition` (finitely many bands, uniform
 approximation error `≤ width`) with `exists_area_band_cardinal_eq` (the
-cardinal pigeonhole principle for a map into a finite type). -/
+cardinal pigeonhole principle for a map into a finite type).
+
+The codomain `Fin n` lives in `Type 0` while `ι` may live in an arbitrary
+universe.  The proof transports the band map through `ULift.{u,0} (Fin n)`,
+applies the cardinality theorem there, and transports the fiber-set equality
+back; the final statement is in the original universe and codomain. -/
 theorem exists_area_band_cardinal_eq_of_partition
     (area : ι → ℝ) {a b width : ℝ} (hab : a ≤ b) (hw : 0 < width)
     (ha : ∀ i, a ≤ area i) (hb : ∀ i, area i ≤ b) :

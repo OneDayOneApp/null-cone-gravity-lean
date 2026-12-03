@@ -15,12 +15,14 @@ this repository. This note records their verdicts and the changes made in respon
 
 ## Verified
 
-- `lake build`: `Build completed successfully (2717 jobs)`, exit code 0.
+- Current HEAD: `Build completed successfully (2717 jobs)`, exit code 0.
 - 20 Lean modules registered in `lakefile.toml`; all are in `defaultTargets`.
+- (The first-round numbers `16 modules / 2709 jobs / 43 axiom prints` describe the
+  historical commit `f04c5a1`/`ebfdf94`, not the current tree.)
 - No `sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `@[extern]`.
-- All 56 `#print axioms` audited theorems depend only on
+- All 56 `#print axioms` audited theorems at the current tree depend only on
   `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`.
-- All 38 distinct theorem/definition names cited in README/CHECKLIST/ROADMAP exist.
+- All distinct theorem/definition names cited in README/CHECKLIST/ROADMAP exist (the count grows as modules are added; the current tree is the source of truth).
 - Working tree clean; local `main` HEAD equals `origin/main` at the time of the audit.
 
 ## Issues found and corrected
@@ -79,11 +81,11 @@ basis vectors; `Set.Infinite.exists_subset_card_eq` works for arbitrary (includi
 uncountable) Hilbert bases; `Summable.sum_le_tsum` is used with the right
 nonnegativity hypothesis; the equivalence and no-go corollary are sound. Residual
 limitations are definitional, not logical: `basisTrace` is `Re Tr` along a fixed
-basis, Lean's real `tsum` is `0` on non-summable families, and no trace-class,
-positivity, linearity, cyclicity, basis-independence, or `C_b` connection is
-formalized.
+basis, Lean's real `tsum` is `0` on non-summable families. No trace-class,
+cyclicity, basis-independence, or `C_b` connection is formalized; positivity and
+finite-dimensional real linearity are supplied separately by `TraceAPI.lean`.
 
-## Follow-up formalization round (commit pending)
+## Follow-up formalization round (commit 2ac487c)
 
 Four additional agents each produced and compiled an isolated module; all four are
 now integrated:

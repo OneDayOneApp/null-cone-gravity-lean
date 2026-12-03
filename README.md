@@ -110,7 +110,8 @@ finite-dimensionality argument still needs independent analytic input.
   semiclassical Einstein equations as theorems (they appear only as conditional
   targets in the roadmap).
 
-In particular, `TraceDimension.lean` formalizes the equivalence
+In particular, `TraceDimension.lean` together with `FiniteIndexBridge.lean`
+formalizes the equivalence
 
 \[
 \operatorname{Tr}(W)<\infty

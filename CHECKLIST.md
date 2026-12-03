@@ -16,7 +16,7 @@
 - [x] 在逐标签权重有一致上下界时，验证每个有限循环并集的带外权重上界（`exists_area_cycles_with_weight_bound`）。
 - [x] 定义有限循环并集的正交投影，在收敛证明中验证它是压缩映射并固定截断中的基向量（`finiteBasisProjection`、`finiteBasisProjection_tendsto`）。
 - [x] 由有限线性组合的稠密性证明等长循环截断的投影网强收敛到恒等算子，覆盖不可数基底（`productBasisProjection_tendsto`）。
-- [x] 证明 Hilbert 基指标有限当且仅当空间有限维，把 `TraceDimension` 的 `Finite ι` 结论接到 `FiniteDimensional ℂ E`（`finiteDimensional_iff_finite_hilbert_basis_index`、`finite_index_of_finiteDimensional_hilbertBasis`、`finiteDimensional_of_finite_hilbertBasis_index`）。
+- [x] 证明 Hilbert 基指标有限当且仅当空间有限维，把 `TraceDimension` 的 `Finite ι` 结论接到 `FiniteDimensional ℂ E`（`finiteDimensional_iff_finite_hilbertBasis_index`、`finite_index_of_finiteDimensional_hilbertBasis`、`finiteDimensional_of_finite_hilbertBasis_index`）。
 - [x] 将有限面积划分与带基数鸽巢组合：有界面积族存在有限带宽划分，且其中一带的基数等于整个指标集基数（`exists_area_band_cardinal_eq_of_partition`）。
 
 ## 2. 经典零锥与约化（§3、附录 A–B）
@@ -52,8 +52,8 @@
 - [x] 形式化 (D.25) 的二阶矩界，并在给定 (5.37) 与 (D.36) 的误差预算下推出 (5.42b) 两侧的标量界（`abs_cut_boost_le_half_of_band`、`half_lt_uncut_boost`）。
 - [ ] 从引力算子和引力子关联函数推出 (5.37) 与附录 D.2 所需的剪切估计、余项和尺度预算。
 - [x] 将带外权重界和截断投影强收敛接到条件有限维定理（`finiteDimensional_of_cycle_gluing`）。
-- [x] 形式化 §5.2 闭合迹与维度的关系：在一致正下界 `c • 1 ≤ W` 下，闭合迹有限当且仅当接受空间有限维，并给出维度上下界与无限维 no-go（`finite_iff_basisTrace_summable`、`card_le_basisTrace_div`、`basisTrace_bounds`、`not_summable_basisTrace_of_infinite`）。
-- [x] 证明 `basisTrace` 的非负性、恒等算子归一化、有限维可加性、实齐次性与零律（`basisTrace_nonneg`、`basisTrace_one`、`basisTrace_add`、`basisTrace_smul`、`basisTrace_zero`）。
+- [x] 形式化 §5.2 闭合迹与维度的关系：在一致正下界 `c • 1 ≤ W` 下，闭合基迹有限当且仅当 Hilbert 基指标有限，并给出维度上下界与无限维 no-go（`finite_iff_basisTrace_summable`、`card_le_basisTrace_div`、`basisTrace_bounds`、`not_summable_basisTrace_of_infinite`）；结合 `FiniteIndexBridge.lean` 可读作接受空间有限维。
+- [x] 证明 `basisTrace` 的非负性与零律（任意指标类型），以及有限维下的恒等算子归一化、可加性与实齐次性（`basisTrace_nonneg`、`basisTrace_zero`、`basisTrace_one`、`basisTrace_add`、`basisTrace_smul`）。
 - [x] 形式化自伴算子对易子的算子不确定性界 `‖⟪ψ,[A,B]ψ⟫‖ ≤ ‖Aψ‖² + ‖Bψ‖²`，作为线性化时钟 no-go 的算子代数核心，但不包含 Mogni 的完整连续极限论证（`abs_inner_commutator_le`、`abs_re_inner_commutator_le`、`abs_inner_commutator_le_two_mul`）。
 - [x] 由严格二阶矩余量选取正的带外质量容差，并在给定 boost 预算和可求和矩阵元表示时推出有限维性（`finiteDimensional_of_boost_budgets`）。
 - [x] 给定有限维扇区上的面积线性自同态，证明其谱值数目与各特征空间维数均不超过扇区维数（`finite_area_spectrum_bounds`）。
@@ -66,4 +66,4 @@
 - [ ] 验证低能反作用与一圈半经典 Einstein 方程。
 - [ ] 核对整条证明链的公理、物理前提和近似条件，记录 §7 中仍开放的问题。
 
-源码见本目录全部 16 个 `.lean` 模块（`lakefile.toml` 的 `defaultTargets` 列出完整集合）；核心入口包括 [NullConeGravity.lean](NullConeGravity.lean)、[AreaSpectralProjection.lean](AreaSpectralProjection.lean)、[ClockProjection.lean](ClockProjection.lean) 与 [TraceDimension.lean](TraceDimension.lean)。依赖安装后，在项目目录运行 `lake build` 检查所有模块。
+源码见本目录全部 20 个 `.lean` 模块（`lakefile.toml` 的 `defaultTargets` 列出完整集合）；核心入口包括 [NullConeGravity.lean](NullConeGravity.lean)、[AreaSpectralProjection.lean](AreaSpectralProjection.lean)、[ClockProjection.lean](ClockProjection.lean) 与 [TraceDimension.lean](TraceDimension.lean)。依赖安装后，在项目目录运行 `lake build` 检查所有模块。

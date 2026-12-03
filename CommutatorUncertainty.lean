@@ -69,11 +69,8 @@ self-adjoint operators: `‖⟪ψ, (A*B - B*A) ψ⟫‖ ≤ ‖Aψ‖ ^ 2 + ‖B
 (With `Complex.abs` read as the complex modulus, i.e. the norm `‖·‖`; see the header.) -/
 theorem abs_inner_commutator_le
     (A B : E →L[ℂ] E) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
-    (ψ : E) (hψ : ‖ψ‖ = 1) :
+    (ψ : E) :
     ‖⟪ψ, (A * B - B * A) ψ⟫_ℂ‖ ≤ ‖A ψ‖ ^ 2 + ‖B ψ‖ ^ 2 := by
-  -- The normalization `‖ψ‖ = 1` is recorded for compatibility with the physics
-  -- statement; the bound below does not actually need it.
-  have hψ₁ : ‖ψ‖ ^ 2 = 1 := by rw [hψ]; norm_num
   refine le_trans (abs_inner_commutator_le_two_mul A B hA hB ψ) ?_
   nlinarith [sq_nonneg (‖A ψ‖ - ‖B ψ‖)]
 
@@ -81,9 +78,9 @@ theorem abs_inner_commutator_le
 part of the commutator expectation, i.e. the version an experimenter measures. -/
 theorem abs_re_inner_commutator_le
     (A B : E →L[ℂ] E) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
-    (ψ : E) (hψ : ‖ψ‖ = 1) :
+    (ψ : E) :
     |(⟪ψ, (A * B - B * A) ψ⟫_ℂ).re| ≤ ‖A ψ‖ ^ 2 + ‖B ψ‖ ^ 2 :=
-  le_trans (Complex.abs_re_le_norm _) (abs_inner_commutator_le A B hA hB ψ hψ)
+  le_trans (Complex.abs_re_le_norm _) (abs_inner_commutator_le A B hA hB ψ)
 
 /-- The inequality in "sum of squares dominates twice the product" form, the arithmetic
 core of the AM–GM step. -/

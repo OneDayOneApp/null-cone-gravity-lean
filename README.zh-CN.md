@@ -94,7 +94,7 @@
 - 一圈行列式、Bekenstein–Hawking 熵、对数修正以及半经典 Einstein 方程作为
   定理（它们只作为路线图中的条件性目标出现）。
 
-特别地，`TraceDimension.lean` 形式化了如下等价关系
+特别地，`TraceDimension.lean` 与 `FiniteIndexBridge.lean` 一起形式化了如下等价关系
 
 \[
 \operatorname{Tr}(W)<\infty
