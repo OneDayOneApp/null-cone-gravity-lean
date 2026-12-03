@@ -81,7 +81,6 @@ theorem clockProjection_isSelfAdjoint (clock : Module.End ℂ E) (hclock : clock
   isSelfAdjoint_starProjection _
 
 omit [CompleteSpace E] in
-omit [CompleteSpace E] in
 /-- The clock projection fixes the allowed sector pointwise. -/
 theorem clockProjection_apply_self (clock : Module.End ℂ E) (hclock : clock.IsSymmetric)
     {S : Set ℝ} {x : E} (hx : x ∈ clockSector clock hclock S) :

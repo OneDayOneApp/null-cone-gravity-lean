@@ -8,7 +8,8 @@
 
 - [x] 对有界面积标签构造任意正带宽的有限划分，并验证带内及全局偏差界（`exists_finite_area_partition`）。
 - [x] 将正交带子空间的局部 Hilbert 基合成为带标记的全空间 Hilbert 基，假设这些子空间的上确界稠密（`exists_hilbertBasis_of_orthogonal_bands`）。
-- [x] 从物理面积算子的谱测度构造面积带投影，并验证自伴性、幂等性、互不相交带的正交性以及有限谱划分的完备性（`sum_proj_eq_one`、`inner_eq_zero_of_disjoint_bands`、`iSup_bandSubspace_topologicalClosure_eq_top`、`area_mem_bandSubspace`）。
+- [x] 给定抽象有限可加 PVM 及与其交换的自伴面积算子，构造带投影并验证自伴性、幂等性、互不相交带的正交性以及有限谱划分的完备性（`sum_proj_eq_one`、`inner_eq_zero_of_disjoint_bands`、`iSup_bandSubspace_topologicalClosure_eq_top`、`area_mem_bandSubspace`）。
+- [ ] 从物理面积算子构造该 PVM，并验证分辨恒等式 `proj s = 1_s(area)`；当前 `AreaSpectralMeasure` 只假设抽象 PVM 与 `area` 交换。
 - [x] 证明有限块覆盖全部基底标签时，任意有限标签集最终被截断包含（`eventually_subset_of_finite_blocks`）。
 - [x] 给定无限基底标签集到有限面积带的划分，证明有一带的基数与整个标签集相同（`exists_area_band_cardinal_eq`）。
 - [x] 将全基底双射到等长循环的坐标，每个循环至多含一个带外标签，且带外标签只占第零位（`exists_area_cycle_coordinates`）。
@@ -52,7 +53,7 @@
 - [x] 形式化 §5.2 闭合迹与维度的关系：在一致正下界 `c • 1 ≤ W` 下，闭合迹有限当且仅当接受空间有限维，并给出维度上下界与无限维 no-go（`finite_iff_basisTrace_summable`、`card_le_basisTrace_div`、`basisTrace_bounds`、`not_summable_basisTrace_of_infinite`）。
 - [x] 由严格二阶矩余量选取正的带外质量容差，并在给定 boost 预算和可求和矩阵元表示时推出有限维性（`finiteDimensional_of_boost_budgets`）。
 - [x] 给定有限维扇区上的面积线性自同态，证明其谱值数目与各特征空间维数均不超过扇区维数（`finite_area_spectrum_bounds`）。
-- [ ] 验证物理面积算子在所构造的因果钻石扇区上的限制满足该结论的前提。面积算子在有限维面积带扇区上的限制已归约到该引理（`finite_area_spectrum_on_band`），尚需把带扇区认同为论文中的因果钻石扇区。
+- [ ] 验证物理面积算子在所构造的因果钻石扇区上的限制满足该结论的前提。当前 `finite_area_spectrum_on_band` 只是对任意有限维带子空间上的限制应用一般特征多项式计数引理，尚未证明该带子空间是 `area` 的谱子空间，也尚未把带扇区认同为论文中的因果钻石扇区。
 
 ## 6. 熵与半经典极限（§5.4–5.5、§6、附录 D）
 
@@ -61,4 +62,4 @@
 - [ ] 验证低能反作用与一圈半经典 Einstein 方程。
 - [ ] 核对整条证明链的公理、物理前提和近似条件，记录 §7 中仍开放的问题。
 
-源码见 [NullConeGravity.lean](NullConeGravity.lean)、[AreaSpectralProjection.lean](AreaSpectralProjection.lean)、[ClockProjection.lean](ClockProjection.lean) 与 [TraceDimension.lean](TraceDimension.lean)。依赖安装后，在项目目录运行 `lake build` 检查所有模块。
+源码见本目录全部 16 个 `.lean` 模块（`lakefile.toml` 的 `defaultTargets` 列出完整集合）；核心入口包括 [NullConeGravity.lean](NullConeGravity.lean)、[AreaSpectralProjection.lean](AreaSpectralProjection.lean)、[ClockProjection.lean](ClockProjection.lean) 与 [TraceDimension.lean](TraceDimension.lean)。依赖安装后，在项目目录运行 `lake build` 检查所有模块。

@@ -25,9 +25,12 @@ finite-dimensionality argument still needs independent analytic input.
 ## What is formalized
 
 - **Area-band spectral projections** (`AreaSpectralProjection.lean`)
-  A projection-valued spectral measure with the area operator, self-adjoint band
-  projections, idempotence, orthogonality of disjoint bands, finite-partition
-  completeness, and invariance/restriction of the area operator to a band sector.
+  An abstract finitely additive projection-valued measure commuting with a
+  self-adjoint area operator; self-adjoint band projections, idempotence,
+  orthogonality of disjoint bands, finite-partition completeness, and invariance
+  of the area operator on each band subspace. The resolution identity
+  `area = ∫ λ dP(λ)` is **not** assumed, so these are conditional spectral
+  statements, not a construction of the area operator's spectral measure.
 
 - **Finite-dimensional clock readings** (`ClockProjection.lean`)
   For a finite-dimensional self-adjoint clock, the orthonormal eigenbasis, the
@@ -37,13 +40,21 @@ finite-dimensionality argument still needs independent analytic input.
 - **Trace versus dimension** (`TraceDimension.lean`)
   Along a Hilbert basis, a positive uniform lower bound plus a finite trace forces
   finite dimension; conversely finite dimension gives a finite trace. This is the
-  Hilbert-basis form of Proposition 5.1 in Mogni's comment and shows that a finite
-  closed norm cannot by itself establish finite dimensionality.
+  Hilbert-basis form of Proposition 5.1 in Mogni's comment. Because finiteness of
+  the basis trace is *equivalent* to finite dimensionality under the lower bound,
+  it cannot serve as an independent premise: the gluing argument still needs an
+  independent proof that the closed preparation has finite trace/norm.
 
 - **Conditional finite-dimensionality and gluing** (`CausalDiamond.lean`,
   `CausalDiamondBoost.lean`, `GluingContinuity.lean`, `BoostEstimate.lean`)
   Finite-dimensionality conclusions from explicit cut-weight, boost, sign, and gluing
   hypotheses; summed-matrix-coefficient convergence; scalar boost budgets.
+
+- **Finite area partitions and band bases** (`AreaPartition.lean`,
+  `AreaBandBasis.lean`)
+  Finite partitions of a bounded area range with deviation bounds, and the
+  synthesis of band-labelled Hilbert bases from orthogonal band subspaces with
+  dense total span.
 
 - **Finite cycles, weights, and cut projections** (`AreaCycles.lean`,
   `CycleWeights.lean`, `CutProjections.lean`, `NullConeGravity.lean`)
@@ -60,7 +71,10 @@ finite-dimensionality argument still needs independent analytic input.
 
 ## What is not formalized
 
-- The construction of the spectral measure from a self-adjoint area operator.
+- The construction of the spectral measure from a self-adjoint area operator, and
+  the resolution identity `proj s = 1_s(area)`.
+- Basis-independence of `basisTrace` and a general trace-class API; the formal
+  theorem concludes `Finite ι` for a Hilbert-basis index, not `FiniteDimensional`.
 - The Lorentzian path integral, its measure, and the continuum limit.
 - Self-adjointness and dense domain of the gravitational clock with all modes.
 - Independent convergence of glued cut sums to the uncut amplitude.
@@ -77,20 +91,24 @@ In particular, `TraceDimension.lean` formalizes the equivalence
 \dim\mathcal H<\infty
 \]
 
-under a uniform positive lower bound \(c\,\mathbf 1\le W\). Hence the finite closed
-trace used in the paper's §5.2 cannot serve as an independent proof of finite
-dimensionality; an independent convergence/finiteness input is still required.
+under a uniform positive lower bound \(c\,\mathbf 1\le W\). The forward direction
+is the substantive one: a finite basis trace does force finite dimension. The
+point for the paper's §5.2 is that this finiteness is *equivalent* to the desired
+conclusion, so it cannot be used as an independent hypothesis; one still needs an
+independent proof that the closed preparation has finite trace/norm.
 See
 
 - C. J. Mogni, *Comment on "An algebraic quantization of gravity from the null cone"*,
   arXiv:[2611.40520](https://arxiv.org/abs/2611.40520).
 - R. Sherwood, *On closed gluing and finite-dimensionality in null-cone quantum gravity*,
-  Zenodo:[24572345](https://zenodo.org/records/24572345).
+  Zenodo:[24572346](https://zenodo.org/records/24572346).
 
 ## Reproduce
 
 ```bash
 # Lean toolchain and Mathlib are pinned in lean-toolchain / lakefile.toml
+# Optional: after Lake fetches Mathlib, use its precompiled cache
+lake exe cache get
 lake build
 ```
 
@@ -112,4 +130,4 @@ grep -rn "sorry" *.lean || echo "no sorry"
 
 - V. Chandrasekaran, arXiv:[2611.34924v2](https://arxiv.org/abs/2611.34924v2).
 - C. J. Mogni, arXiv:[2611.40520](https://arxiv.org/abs/2611.40520).
-- R. Sherwood, Zenodo:[24572345](https://zenodo.org/records/24572345).
+- R. Sherwood, Zenodo:[24572346](https://zenodo.org/records/24572346).

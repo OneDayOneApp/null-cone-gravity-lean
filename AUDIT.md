@@ -1,0 +1,80 @@
+# Multi-agent audit (2026-12-03)
+
+Five independent read-only auditors reviewed commit `f04c5a1` and the working tree of
+this repository. This note records their verdicts and the changes made in response.
+
+## Auditors
+
+| Agent | Scope | Verdict |
+| --- | --- | --- |
+| build-axioms | `lake build`, `sorry`/axiom hygiene, module registry, remote HEAD | pass_with_issues |
+| paper-fidelity | Lean statements vs. arXiv:2611.34924v2, Mogni arXiv:2611.40520 | pass_with_issues |
+| logic-adversary | vacuity, circularity, hidden assumptions, statement weakening | pass_with_issues |
+| docs-repo | README/CHECKLIST/ROADMAP consistency, links, GitHub state | pass_with_issues |
+| proof-review | line-by-line review of `TraceDimension.lean` | completed (see below) |
+
+## Verified
+
+- `lake build`: `Build completed successfully (2709 jobs)`, exit code 0.
+- 16 Lean modules registered in `lakefile.toml`; all are in `defaultTargets`.
+- No `sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `@[extern]`.
+- All 42 `#print axioms` audited theorems depend only on
+  `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`.
+- All 36 theorem/definition names cited in README/CHECKLIST/ROADMAP exist.
+- Working tree clean; local `main` HEAD equals `origin/main` at the time of the audit.
+
+## Issues found and corrected
+
+1. **Untracked `.gitignore`.** The file existed locally but was hidden by the
+   operator's global gitignore. A fresh clone therefore had no ignore rules.
+   It is now tracked.
+2. **README contradiction.** The sentence "a finite closed norm cannot by itself
+   establish finite dimensionality" contradicted the preceding statement that a
+   finite trace does force finite dimension. The text now states the precise
+   point: the trace's finiteness is *equivalent* to finite dimensionality under
+   the uniform lower bound, so it cannot serve as an independent premise.
+3. **README omitted two registered modules.** `AreaPartition.lean` and
+   `AreaBandBasis.lean` are now documented.
+4. **Area-spectral overclaim.** `AreaSpectralMeasure` was described as "the
+   spectral measure of the area operator", but the structure only assumes an
+   abstract finitely additive PVM commuting with `area`; the resolution identity
+   `area = ∫ λ dP(λ)` is not assumed. The module docstring, README, CHECKLIST and
+   ROADMAP now state this explicitly. The corresponding checklist item was split:
+   the conditional band-projection theorem remains checked; constructing the
+   physical spectral measure and proving `proj s = 1_s(area)` is now an explicit
+   open item.
+5. **`finite_area_spectrum_on_band` scope.** It is now documented as a generic
+   charpoly counting bound applied to the restriction, not as a proof that the
+   band subspace is a spectral subspace of `area`.
+6. **Clock sector wording.** ROADMAP now says the allowed sector is nonzero
+   *given an allowed eigenvalue*, matching the Lean hypothesis.
+7. **TraceDimension limitations.** README now records that `basisTrace` is
+   basis-relative, that no general trace-class API is used, and that the theorem
+   concludes `Finite ι` (finite Hilbert-basis index) rather than
+   `FiniteDimensional`.
+8. **Cosmetic duplicates.** Removed the duplicate `omit [CompleteSpace E] in`
+   in `ClockProjection.lean` and the duplicate `proj_isSelfAdjoint'` wrapper in
+   `AreaSpectralProjection.lean`.
+9. **Zenodo citation.** Updated to the version record `24572346`.
+10. **Fresh-clone build.** README now mentions `lake exe cache get` before
+    `lake build`.
+
+## Remaining known gaps
+
+- Constructing the area operator's spectral measure (resolution identity).
+- Basis-independence of `basisTrace` and a general trace-class/Hilbert–Schmidt API.
+- The paper's actual \(C_b\) operator, the closed preparation, and its finite trace.
+- Independent convergence of glued cut sums to the uncut amplitude.
+- Continuum limit, clock self-adjointness/dense domain, and the identification of
+  the band sector with the causal-diamond sector.
+- One-loop determinant, Bekenstein–Hawking entropy/log correction, and semiclassical
+  Einstein equations remain conditional targets, not theorems.
+
+## Interpretation
+
+The audit found **no proof failure and no `sorry`/custom axiom**. The substantive
+issues were specification and documentation: the Lean development proves a
+conditional algebraic skeleton, and several docstrings previously suggested more
+than the structures assume. Those overclaims have been removed or narrowed. The
+remaining gaps are the analytic and physical inputs that the Lean development does
+not claim to supply.

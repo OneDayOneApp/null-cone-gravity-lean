@@ -7,15 +7,17 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # Area band projections from a spectral measure
 
-This file supplies the projection-valued measure that the spectral theorem
-attaches to the physical area operator, and derives the properties of the
-area-band projections used in §5.3: they are self-adjoint idempotents, ranges
-belonging to disjoint bands are orthogonal, and a finite partition of the
-spectrum decomposes the identity.
+This file treats an abstract finitely additive projection-valued measure (PVM)
+together with a self-adjoint area operator commuting with it, and derives the
+properties of the resulting band projections: they are self-adjoint idempotents,
+ranges belonging to disjoint bands are orthogonal, and a finite partition
+decomposes the identity.
 
-The spectral measure is taken as data. Mathlib does not yet construct the
-spectral measure of a self-adjoint operator, so the hypotheses below are the
-standard projection-valued-measure axioms; only those axioms are used.
+The resolution identity `area = ∫ λ dP(λ)` and the identification of `proj s`
+with `1_s(area)` are NOT assumed.  The results below are conditional on the PVM
+axioms; Mathlib does not yet provide the spectral theorem for self-adjoint
+operators.  In particular the band subspaces are ranges of an abstract PVM, not
+proved to be spectral subspaces of `area`.
 -/
 
 namespace NullConeGravity
@@ -26,12 +28,13 @@ universe u
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- A finitely additive projection-valued measure on the real line. This is
-the spectral data of the area operator: `proj s` is the spectral projection
-onto the area values lying in `s`. -/
+/-- Abstract finitely additive projection-valued measure commuting with a
+self-adjoint area operator.  `proj s` is a projection; the structure does not
+assert that it is the spectral projection of `area`. -/
 structure AreaSpectralMeasure (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] where
-  /-- The spectral projection onto the area values in a subset of `ℝ`. -/
+  /-- An abstract spectral projection associated with the set `s`; it is not
+  asserted to equal `1_s(area)`. -/
   proj : Set ℝ → E →L[ℂ] E
   proj_empty : proj ∅ = 0
   proj_univ : proj Set.univ = 1
@@ -63,10 +66,6 @@ theorem proj_compl_eq (s : Set ℝ) : μ.proj sᶜ = 1 - μ.proj s := by
 theorem proj_mul_eq_zero_of_disjoint {s t : Set ℝ} (h : Disjoint s t) :
     μ.proj s * μ.proj t = 0 := by
   rw [← μ.proj_inter, Set.disjoint_iff_inter_eq_empty.mp h, μ.proj_empty]
-
-/-- Spectral projections are orthogonal projections, hence self-adjoint. -/
-theorem proj_isSelfAdjoint' (s : Set ℝ) : IsSelfAdjoint (μ.proj s) :=
-  μ.proj_isSelfAdjoint s
 
 /-- The spectral projection of a finite union of pairwise disjoint sets is
 the sum of the individual projections. -/
@@ -172,10 +171,9 @@ def areaOnBand (s : Set ℝ) : Module.End ℂ (μ.bandSubspace s) :=
     ((μ.area : E →ₗ[ℂ] E).comp (μ.bandSubspace s).subtype)
     fun x => μ.area_mem_bandSubspace x.2
 
-/-- A finite-dimensional band sector satisfies the hypotheses of the spectral
-counting bound `finite_area_spectrum_bounds`: its area spectrum has at most as
-many values as the sector dimension, and each eigenspace is no larger than the
-sector. -/
+/-- For the restriction of the area operator to a band subspace, the generic
+charpoly counting bound applies.  This is not a claim that the band subspace is
+a spectral subspace of `area`, nor that the spectrum lies in the band `s`. -/
 theorem finite_area_spectrum_on_band (s : Set ℝ)
     [FiniteDimensional ℂ (μ.bandSubspace s)] :
     ∃ values : Finset ℂ, (↑values : Set ℂ) = spectrum ℂ (μ.areaOnBand s) ∧
