@@ -1,0 +1,55 @@
+name = "null_cone_gravity"
+defaultTargets = ["NullConeGravity", "AreaPartition", "AreaBandBasis", "AreaCycles", "CycleWeights", "CutProjections", "Focusing", "AreaSpectrum", "BoostEstimate", "BoostOperator", "GluingContinuity", "CausalDiamond", "CausalDiamondBoost", "AreaSpectralProjection", "ClockProjection", "TraceDimension"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "NullConeGravity"
+
+[[lean_lib]]
+name = "AreaPartition"
+
+[[lean_lib]]
+name = "AreaBandBasis"
+
+[[lean_lib]]
+name = "AreaCycles"
+
+[[lean_lib]]
+name = "CycleWeights"
+
+[[lean_lib]]
+name = "CutProjections"
+
+[[lean_lib]]
+name = "Focusing"
+
+[[lean_lib]]
+name = "AreaSpectrum"
+
+[[lean_lib]]
+name = "BoostEstimate"
+
+[[lean_lib]]
+name = "BoostOperator"
+
+[[lean_lib]]
+name = "GluingContinuity"
+
+[[lean_lib]]
+name = "CausalDiamond"
+
+[[lean_lib]]
+name = "CausalDiamondBoost"
+
+[[lean_lib]]
+name = "AreaSpectralProjection"
+
+[[lean_lib]]
+name = "ClockProjection"
+
+[[lean_lib]]
+name = "TraceDimension"
